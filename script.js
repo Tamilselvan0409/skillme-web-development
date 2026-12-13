@@ -42,50 +42,43 @@ const projects = [
     {
         title: "CareerPilot AI (Nyxora)",
         description: "AI-powered career guidance and placement preparation platform.",
-        tags: ["React", "TypeScript", "Supabase", "Gemini AI"],
-        categories: ["AI & ML"],
+        tags: ["React", "TypeScript", "Supabase", "Gemini AI","AI & ML"],
         link: "https://my-nyxora-ai.netlify.app/"
     },
     {
         title: "Smart Garbage Monitoring System",
         description: "IoT-based waste monitoring system using sensors and ESP32.",
         tags: ["ESP32", "IoT", "GPS", "Sensors"],
-        categories: ["IoT"],
         link: "https://iot-smart-garbage-monitoring-system.onrender.com/"
     },
     {
         title: "Employee Management System",
         description: "A web application for managing employee information.",
-        tags: ["Python", "HTML", "CSS", "JavaScript"],
-        categories: ["Web Application"],
+        tags: ["Python", "HTML", "CSS", "JavaScript","Web Application"],
         link: "https://employee-management-system-b49x.onrender.com/"
     },
     {
         title: "VOYARA AI Travel Assistant",
         description: "AI-powered travel planning and assistance application.",
-        tags: ["Python", "Flask", "HTML", "CSS", "JavaScript"],
-        categories: ["AI & ML"],
+        tags: ["Python", "Flask", "HTML", "CSS", "JavaScript","AI &ML"],
         link: "https://voyara-ai-travel-assistant.onrender.com/"
     },
     {
         title: "Rice ERP System",
         description: "An ERP concept for managing customers, balances and stock.",
-        tags: ["HTML", "CSS", "JavaScript", "TypeScript", "Python", "SQL"],
-        categories: ["ERP"],
+        tags: ["HTML", "CSS", "JavaScript", "TypeScript", "Python", "SQL","ERP"],
         link: "#"
     },
     {
         title: "ReviewShield AI",
         description: "AI-based system that detects suspicious online reviews.",
-        tags: ["React", "Python", "FastAPI", "Machine Learning"],
-        categories: ["AI & ML"],
+        tags: ["React", "Python", "FastAPI", "Machine Learning","AI & ML"],
         link: "https://fake-review-detection-frontend.vercel.app/"
     },
     {
         title: "SPOTBOYZ",
         description: "A web application project.",
-        tags: ["Python", "Flask", "HTML", "CSS", "JavaScript"],
-        categories: ["Web Application"],
+        tags: ["Python", "Flask", "HTML", "CSS", "JavaScript","Web Application"],
         link: "#"
     }
 ];
@@ -94,10 +87,12 @@ const projects = [
 // 3. Display Project Cards
 const container = document.getElementById("projects-container");
 
-function renderProjects(filter = "all") {
+function renderProjects(filter = "All") {
 
     const filteredProjects = projects.filter(function (project) {
-        return filter === "all" || project.categories.includes(filter);
+
+        return filter === "All" || project.tags.includes(filter);
+
     });
 
     container.innerHTML = filteredProjects.map(function (project) {
@@ -106,7 +101,7 @@ function renderProjects(filter = "all") {
             return `<span>${tag}</span>`;
         }).join("");
 
-        const projectLink = project.link
+        const projectLink = project.link && project.link !== "#"
             ? `<a href="${project.link}" target="_blank" rel="noopener noreferrer">View Project</a>`
             : "";
 
@@ -121,6 +116,7 @@ function renderProjects(filter = "all") {
         `;
 
     }).join("");
+
 }
 
 
