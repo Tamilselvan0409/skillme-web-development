@@ -12,27 +12,22 @@
     <header>
         <h1>TAMILSELVAN S</h1>
 
-        <input type="checkbox" id="menu-toggle">
-
-        <label for="menu-toggle" class="menu-icon">
+        <button type="button" id="menu-toggle" class="menu-icon" aria-label="Toggle navigation" aria-expanded="false">
             ☰
-        </label>
+        </button>
 
-        <nav>
+        <nav id="primary-nav">
+            <button type="button" id="close-menu" class="close-menu">✕</button>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#Projects">Projects</a>
             <a href="#Contact">Contact</a>
         </nav>
-
-        <label for="menu-toggle" class="menu-overlay"></label>
     </header>
 
     <main>
 
-
         <!-- Hero Section -->
-
         <section id="home" class="hero">
             <div class="hero-content">
                 <h1>Hi, I'm Tamilselvan S</h1>
@@ -52,9 +47,7 @@
             </div>
         </section>
 
-
         <!-- About Section -->
-
         <section id="about" class="about">
             <div class="about-container">
                 <div class="section-heading">
@@ -69,13 +62,12 @@
                             I am Tamilselvan S, a final-year B.E. Computer Science
                             and Engineering student at Excel Engineering College.
                         </p>
-
                         <p>
                             I enjoy learning new technologies and developing
                             practical software solutions.
                         </p>
-
                     </div>
+
                     <div class="about-card">
                         <h3>Quick Highlights </h3>
 
@@ -105,12 +97,12 @@
         </section>
 
         <!-- Skills Section -->
-
         <section id="skills" class="skills">
             <div class="section-heading">
                 <h2>Techincal <span> Skills</span></h2>
                 <p>Technologies and Tools I work with</p>
             </div>
+
             <div class="skill-container">
                 <div class="skill-card">
                     <span class="skill-bridge">Frontend</span>
@@ -145,15 +137,12 @@
                 <div class="skill-card">
                     <span class="skill-badge">Tools</span>
                     <h3>GITHUB</h3>
-                    <P>Managing code and tracking project changes using GitHub.</P>
+                    <p>Managing code and tracking project changes using GitHub.</p>
                 </div>
-
             </div>
         </section>
 
-
         <!-- Projects Section -->
-
         <section id="Projects" class="projects">
 
             <div class="section-heading">
@@ -161,144 +150,22 @@
                 <p>Explore the projects I have developed</p>
             </div>
 
-            <div class="project-container">
+            <!-- Project Filters -->
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="AI & ML">AI & ML</button>
+                <button class="filter-btn" data-filter="IoT">IoT</button>
+                <button class="filter-btn" data-filter="Web Application">Web Application</button>
+                <button class="filter-btn" data-filter="ERP">ERP</button>
+            </div>
 
-                <div class="card">
-                    <span class="project-badge">AI & Career Tech</span>
-                    <h3>Career Pilot-AI (Nyxora)</h3>
-                    <p>An AI-powered personalized career guidance and placement preparation platform.</p>
-                    <div class="tech-tags">
-                        <span>React</span>
-                        <span>TypeScript</span>
-                        <span>Supabase</span>
-                        <span>Gemini AI</span>
-                    </div>
-                    <hr class="project-divider">
-                    <a class="project-link" href="https://my-nyxora-ai.netlify.app/" target="_blank">
-                        View Project →
-                    </a>
-                </div>
-
-                <div class="card">
-                    <span class="project-badge">IoT & Smart Systems</span>
-                    <h3>Smart Garbage Monitoring System</h3>
-                    <p>An IoT-based smart waste monitoring system that monitors garbage levels and harmful gases,
-                        displays sensor information and sends real-time alerts through a Telegram bot.</p>
-                    <div class="tech-tags">
-                        <span>ESP32</span>
-                        <span>Ultrasonic Sensor</span>
-                        <span>MQ135</span>
-                        <span>GPS</span>
-                        <span>LCD</span>
-                        <span>Telegram Bot</span>
-                    </div>
-                    <hr class="project-divider">
-                    <a class="project-link" href="#" target="_blank">
-                        View Project →
-                    </a>
-                </div>
-
-                <div class="card">
-                    <span class="project-badge">Web Application</span>
-                    <h3>Employee Management System</h3>
-                    <p>A web-based employee management application designed to organize employee information and
-                        simplify employee record management.</p>
-                    <div class="tech-tags">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                    <hr class="project-divider">
-                    <a class="project-link" href="https://employee-management-system-b49x.onrender.com/"
-                        target="_blank">
-                        View Project →
-                    </a>
-                </div>
-
-                <div class="card">
-                    <span class="project-badge">AI Application</span>
-                    <h3>AI Travel Assistant</h3>
-                    <p>An AI-powered travel assistance application designed to help users explore destinations and plan
-                        travel based on their preferences</p>
-                    <div class="tech-tags">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-
-                    </div>
-                    <hr class="project-divider">
-                    <a class="project-link" href="#" target="_blank">
-                        View Project →
-                    </a>
-                </div>
-
-                <div class="card">
-                    <span class="project-badge">ERP & Business Management</span>
-                    <h3>- Rice ERP System</h3>
-                    <p>A business management application designed to simplify rice shop operations, including customer
-                        records, payment tracking, outstanding balances and stock management.</p>
-                    <div class="tech-tags">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-
-                    </div>
-                    <hr class="project-divider">
-                    <a class="project-link" href="#" target="_blank">
-                        View Project →
-                    </a>
-                </div>
-
-                <div class="card">
-                    <span class="project-badge">AI & Machine Learning</span>
-                    <h3>ReviewShield AI</h3>
-                    <p>An AI-powered fake review detection application that analyzes customer reviews and helps identify
-                        potentially misleading or fraudulent feedback.</p>
-                    <div class="tech-tags">
-                        <span>React</span>
-                        <span>Tailwind CSS</span>
-                        <span>Python</span>
-                        <span>FastAPI</span>
-                        <span>Scikit-Learn</span>
-
-                    </div>
-                    <hr class="project-divider">
-                    <a class="project-link" href="#" target="_blank">
-                        View Project →
-                    </a>
-                </div>
-
-                <div class="card">
-                    <span class="project-badge">Catering & Workforce Management</span>
-                    <h3>SPOTBOYZ</h3>
-                    <p>A full-stack catering workforce management system that streamlines employee management, event
-                        bookings, staff allocation, attendance, payroll and customer payments.</p>
-                    <div class="tech-tags">
-                        <span>Python</span>
-                        <span>FLask</span>
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>SQLite</span>
-                    </div>
-                    <hr class="project-divider">
-                    <a class="project-link" href="#" target="_blank">
-                        View Project →
-                    </a>
-                </div>
-
+            <!-- JavaScript displays project cards here -->
+            <div class="project-container" id="projects-container">
             </div>
 
         </section>
 
         <!-- Contact Section -->
-
         <section id="Contact" class="contact">
 
             <div class="section-heading">
@@ -325,7 +192,7 @@
                     <div class="contact-item">
                         <h4>GitHub</h4>
                         <a href="https://github.com/Tamilselvan0409" target="_blank">
-                            github.com/Tamilselvan0409
+                            View GitHub profile →
                         </a>
                     </div>
 
@@ -366,19 +233,17 @@
                 </div>
 
             </div>
-
         </section>
 
     </main>
 
+    <!-- Footer Section -->
+    <footer class="footer">
+        <p>© 2026 Tamilselvan S. All Rights Reserved.</p>
+        <a href="#home">Back to Top ↑</a>
+    </footer>
 
-        <!-- Footer Section -->
-
-        <footer class="footer">
-            <p>© 2026 Tamilselvan S. All Rights Reserved.</p>
-
-            <a href="#home">Back to Top ↑</a>
-        </footer>
+    <script src="script.js"></script>
 
 </body>
 
