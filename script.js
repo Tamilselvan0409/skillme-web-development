@@ -171,6 +171,7 @@ async function loadRepos() {
         <p>${repo.description || "No description available."}</p>
         <p>Language: ${repo.language || "Not specified"}</p>
         <p>⭐ ${repo.stargazers_count} Stars</p>
+        <hr>
         <a href="${repo.html_url}" target="_blank">View Repository →</a>
     `;
 

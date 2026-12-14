@@ -899,8 +899,15 @@ nav a:hover::after {
     box-sizing: border-box;
 }
 
+.repo-card hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 15px 0;
+}
+
 .repo-card h3 {
-    color: #a78bfa;
+    color: var(--heading-color);
     margin-bottom: 12px;
     overflow-wrap: anywhere;
 }
