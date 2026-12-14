@@ -256,7 +256,7 @@ nav a:hover::after {
 }
 
 .skill-card h3 {
-    color: #a78bfa;
+    color: var(--heading-color);
     text-align: center;
     font-size: 18px;
     font-weight: 600;
