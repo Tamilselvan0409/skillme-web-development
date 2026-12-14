@@ -42,7 +42,7 @@ const projects = [
     {
         title: "CareerPilot AI (Nyxora)",
         description: "AI-powered career guidance and placement preparation platform.",
-        tags: ["React", "TypeScript", "Supabase", "Gemini AI","AI & ML"],
+        tags: ["React", "TypeScript", "Supabase", "Gemini AI", "AI & ML"],
         link: "https://my-nyxora-ai.netlify.app/"
     },
     {
@@ -54,31 +54,31 @@ const projects = [
     {
         title: "Employee Management System",
         description: "A web application for managing employee information.",
-        tags: ["Python", "HTML", "CSS", "JavaScript","Web Application"],
+        tags: ["Python", "HTML", "CSS", "JavaScript", "Web Application"],
         link: "https://employee-management-system-b49x.onrender.com/"
     },
     {
         title: "VOYARA AI Travel Assistant",
         description: "AI-powered travel planning and assistance application.",
-        tags: ["Python", "Flask", "HTML", "CSS", "JavaScript","AI &ML"],
+        tags: ["Python", "Flask", "HTML", "CSS", "JavaScript", "AI &ML"],
         link: "https://voyara-ai-travel-assistant.onrender.com/"
     },
     {
         title: "Rice ERP System",
         description: "An ERP concept for managing customers, balances and stock.",
-        tags: ["HTML", "CSS", "JavaScript", "TypeScript", "Python", "SQL","ERP"],
+        tags: ["HTML", "CSS", "JavaScript", "TypeScript", "Python", "SQL", "ERP"],
         link: "#"
     },
     {
         title: "ReviewShield AI",
         description: "AI-based system that detects suspicious online reviews.",
-        tags: ["React", "Python", "FastAPI", "Machine Learning","AI & ML"],
+        tags: ["React", "Python", "FastAPI", "Machine Learning", "AI & ML"],
         link: "https://fake-review-detection-frontend.vercel.app/"
     },
     {
         title: "SPOTBOYZ",
         description: "A web application project.",
-        tags: ["Python", "Flask", "HTML", "CSS", "JavaScript","Web Application"],
+        tags: ["Python", "Flask", "HTML", "CSS", "JavaScript", "Web Application"],
         link: "#"
     }
 ];
@@ -143,3 +143,67 @@ filterButtons.forEach(function (button) {
 
 // 5. Display All Projects Initially
 renderProjects();
+
+const githubUsername = "Tamilselvan0409";
+const githubReposContainer = document.getElementById("github-repos-container");
+
+async function loadRepos() {
+    const apiURL = `https://api.github.com/users/${githubUsername}/repos`;
+
+    try {
+        const response = await fetch(apiURL);
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch repositories");
+        }
+
+        const repos = await response.json();
+
+        githubReposContainer.innerHTML = "";
+
+        repos.forEach(repo => {
+            const repoCard = document.createElement("div");
+
+            repoCard.classList.add("repo-card");
+
+            repoCard.innerHTML = `
+        <h3>${repo.name}</h3>
+        <p>${repo.description || "No description available."}</p>
+        <p>Language: ${repo.language || "Not specified"}</p>
+        <p>⭐ ${repo.stargazers_count} Stars</p>
+        <a href="${repo.html_url}" target="_blank">View Repository →</a>
+    `;
+
+            githubReposContainer.appendChild(repoCard);
+        });
+
+    } catch (error) {
+        console.error(error);
+        githubReposContainer.innerHTML = "<p>Unable to load repositories. Please try again later.</p>";
+    }
+}
+
+loadRepos();
+
+const themeToggle = document.getElementById("theme-toggle");
+
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+
+    if (document.body.classList.contains("light")) {
+        localStorage.setItem("theme", "light");
+        themeToggle.textContent = "🌙";
+    } else {
+        localStorage.setItem("theme", "dark");
+        themeToggle.textContent = "☀️";
+    }
+});
+
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light");
+    themeToggle.textContent = "🌙";
+} else {
+    themeToggle.textContent = "☀️";
+}

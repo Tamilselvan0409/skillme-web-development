@@ -2,6 +2,18 @@
     --primary-color: black;
     --background-color: #0f172a;
     --text-color: #94a3b8;
+    --card-background: #111827;
+    --heading-color: white;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.light {
+    --primary-color: white;
+    --background-color: #f8fafc;
+    --text-color: #334155;
+    --card-background: #ffffff;
+    --heading-color: #0f172a;
+    --border-color: #cbd5e1;
 }
 
 ::selection {
@@ -261,11 +273,10 @@ nav a:hover::after {
     font-size: 12px;
     padding: 4px 10px;
     border-radius: 20px;
-    color: #93c5fd;
-    background-color: rgba(59, 130, 246, 0.15);
-    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: #c4b5fd;
+    background: rgba(168, 85, 247, 0.15);
+    border: 1px solid rgba(168, 85, 247, 0.35);
     align-self: flex-start;
-
 }
 
 .skill-card:hover {
@@ -857,4 +868,185 @@ nav a:hover::after {
         font-size: 25px;
         cursor: pointer;
     }
+}
+
+/* Week 3 - GitHub Repositories */
+
+.github-repos {
+    padding: 60px 40px;
+}
+
+.github-repos .section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+#github-repos-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+}
+
+.repo-card {
+    flex: 1 1 280px;
+    max-width: 350px;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+.repo-card h3 {
+    color: #a78bfa;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.repo-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.repo-card a {
+    display: inline-block;
+    color: #a78bfa;
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+.repo-card a:hover {
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .github-repos {
+        padding: 40px 15px;
+    }
+
+    .repo-card {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* Week 3 - Theme Toggle */
+#theme-toggle {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#theme-toggle {
+    margin-left: auto;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.menu-icon {
+    margin-left: 0;
+}
+
+/* Week 3 - Light Theme Improvements */
+
+body.light header h1,
+body.light .hero-content h1,
+body.light nav a,
+body.light .projects .card h3 {
+    color: #0f172a;
+}
+
+body.light .about-card,
+body.light .skill-card,
+body.light .card,
+body.light .contact-info,
+body.light .contact-form,
+body.light .repo-card {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+body.light .about-card p,
+body.light .highlight-item p,
+body.light .skill-card p,
+body.light .projects .card p,
+body.light .repo-card p,
+body.light .contact-item p,
+body.light .contact-item a {
+    color: #334155;
+}
+
+body.light .contact-form label {
+    color: #334155;
+}
+
+body.light .contact-form input,
+body.light .contact-form textarea {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+body.light .menu-icon {
+    color: #0f172a;
+}
+
+body.light .close-menu {
+    color: #0f172a;
+}
+
+/* Week 3 - GitHub Card Hover */
+
+.repo-card {
+    transition: transform 0.3s ease, border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.repo-card:hover {
+    transform: translateY(-8px);
+    border-color: #7c3aed;
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.2);
+}
+
+.repo-card {
+    transition: transform 0.3s ease, border-color 0.3s ease,
+        box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.repo-card:hover {
+    transform: translateY(-8px);
+    background-color: rgba(124, 58, 237, 0.12);
+    border-color: #7c3aed;
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.2);
+}
+
+/* Technology Tags */
+body.light .tech-tags span {
+    color: #5b21b6;
+    background: #ede9fe;
+    border-color: #c4b5fd;
+}
+
+/* Project Filter Buttons */
+body.light .filter-btn {
+    color: #334155;
+    border-color: #a855f7;
+}
+
+body.light .filter-btn.active,
+body.light .filter-btn:hover {
+    background: #a855f7;
+    color: white;
+}
+
+body.light .skill-badge {
+    color: #5b21b6;
+    background: #ede9fe;
+    border-color: #c4b5fd;
 }
