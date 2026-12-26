@@ -293,7 +293,8 @@ contactForm.addEventListener("submit", async function (event) {
         );
 
         const result = await response.json();
-
+        console.log("FormSubmit response:", response.status, result);
+        
         if (!response.ok || result.success !== "true" && result.success !== true) {
             throw new Error("Message submission failed.");
         }
