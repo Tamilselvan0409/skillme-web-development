@@ -208,3 +208,104 @@ if (savedTheme === "light") {
 } else {
     themeToggle.textContent = "☀️";
 }
+
+
+// 6. Contact Form Validation and Submission
+
+const contactForm = document.querySelector("#Contact form");
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const subjectInput = document.getElementById("subject");
+const messageInput = document.getElementById("message");
+
+contactForm.noValidate = true;
+
+const formStatus = document.createElement("p");
+formStatus.className = "form-success";
+formStatus.setAttribute("role", "status");
+formStatus.setAttribute("aria-live", "polite");
+contactForm.appendChild(formStatus);
+
+contactForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    document.querySelectorAll(".error-message").forEach(error => error.remove());
+
+    formStatus.textContent = "";
+
+    [nameInput, emailInput, subjectInput, messageInput].forEach(input => {
+        input.removeAttribute("aria-invalid");
+    });
+
+    let isValid = true;
+
+    function showError(input, message) {
+        const error = document.createElement("span");
+        error.className = "error-message";
+        error.textContent = message;
+        error.setAttribute("role", "alert");
+
+        input.setAttribute("aria-invalid", "true");
+        input.insertAdjacentElement("afterend", error);
+
+        isValid = false;
+    }
+
+    if (nameInput.value.trim() === "") {
+        showError(nameInput, "Please enter your name.");
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (emailInput.value.trim() === "") {
+        showError(emailInput, "Please enter your email.");
+    } else if (!emailPattern.test(emailInput.value.trim())) {
+        showError(emailInput, "Please enter a valid email address.");
+    }
+
+    if (subjectInput.value.trim() === "") {
+        showError(subjectInput, "Please enter a subject.");
+    }
+
+    if (messageInput.value.trim().length < 20) {
+        showError(messageInput, "Message must contain at least 20 characters.");
+    }
+
+    if (!isValid) {
+        return;
+    }
+
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    formStatus.textContent = "Sending your message...";
+
+    try {
+        const response = await fetch(
+            "https://formsubmit.co/ajax/stamilselvan090@gmail.com",
+            {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: {
+                    Accept: "application/json"
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.success !== "true" && result.success !== true) {
+            throw new Error("Message submission failed.");
+        }
+
+        contactForm.reset();
+        formStatus.textContent = "Thank you! Your message has been sent successfully.";
+
+    } catch (error) {
+        formStatus.textContent = "Unable to send your message. Please try again.";
+        console.error("Form submission error:", error);
+
+    } finally {
+        submitButton.disabled = false;
+    }
+});

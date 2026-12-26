@@ -1,8 +1,8 @@
-# Personal Portfolio Website – SkillMe Week 3
+# Personal Portfolio Website – SkillMe Week 4
 
 A responsive personal portfolio website built using HTML5, CSS3, and JavaScript as part of the SkillMe Web Development Internship.
 
-The portfolio showcases my profile, technical skills, projects, and GitHub repositories with dynamic content loading and dark/light theme support.
+The portfolio showcases my profile, technical skills, projects, and GitHub repositories with dynamic content loading, dark/light theme support, and a functional contact form.
 
 ## Features
 
@@ -18,6 +18,11 @@ The portfolio showcases my profile, technical skills, projects, and GitHub repos
 - Responsive navigation with mobile hamburger menu
 - Responsive layout for different screen sizes
 - Smooth scrolling
+- Contact form validation
+- Email submission using FormSubmit
+- Success and error messages for form submission
+- Keyboard navigation with visible focus indicators
+- Improved accessibility and color contrast
 
 ## Technologies Used
 
@@ -26,6 +31,7 @@ The portfolio showcases my profile, technical skills, projects, and GitHub repos
 - JavaScript (ES6+)
 - Fetch API
 - GitHub REST API
+- FormSubmit
 - Async/Await
 - LocalStorage
 - CSS Variables
@@ -42,16 +48,18 @@ skillme-web-development/
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+├── README.md
+└── screenshots/
+    └── portfolio.png
 ```
 
 ## How to Run Locally
 
 1. Clone the repository:
 
-   ```bash
-   git clone https://github.com/Tamilselvan0409/skillme-web-development.git
-   ```
+```bash
+git clone https://github.com/Tamilselvan0409/skillme-web-development.git
+```
 
 2. Open the project folder in VS Code.
 3. Open `index.html` using your browser or Live Server.
@@ -64,10 +72,14 @@ skillme-web-development/
 
 [View Source Code](https://github.com/Tamilselvan0409/skillme-web-development)
 
+## Screenshot
+
+![My Portfolio](screenshots/portfolio.png)
+
 ## Internship
 
 **Program:** SkillMe Web Development Internship
 
-**Task:** Week 3 – GitHub API Integration and Theme Switching
+**Task:** Week 4 – Contact Form Validation and Accessibility Improvements
 
 **Developer:** Tamilselvan S
